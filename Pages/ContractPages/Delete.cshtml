@@ -1,0 +1,79 @@
+@page
+@model EverAfter.Web.Pages.ContractPages.DeleteModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Șterge contractul";
+    var culture = CultureInfo.GetCultureInfo("ro-RO");
+}
+
+<h1>Șterge contractul</h1>
+<hr />
+
+<div class="alert alert-danger">
+    Ești sigur că dorești să ștergi acest contract?
+    Această acțiune este ireversibilă.
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            @Model.Contract.Supplier?.Name
+        </h4>
+
+        <dl class="row">
+
+            <dt class="col-sm-3">Nuntă</dt>
+            <dd class="col-sm-9">
+                @Model.Contract.Wedding?.BrideName
+                &amp;
+                @Model.Contract.Wedding?.GroomName
+            </dd>
+
+            <dt class="col-sm-3">Furnizor</dt>
+            <dd class="col-sm-9">
+                @Model.Contract.Supplier?.Name
+            </dd>
+
+            <dt class="col-sm-3">Data contractului</dt>
+            <dd class="col-sm-9">
+                @Model.Contract.ContractDate.ToString("dd.MM.yyyy")
+            </dd>
+
+            <dt class="col-sm-3">Valoare contract</dt>
+            <dd class="col-sm-9">
+                @Model.Contract.TotalPrice.ToString("N2", culture) lei
+            </dd>
+
+            <dt class="col-sm-3">Avans plătit</dt>
+            <dd class="col-sm-9">
+                @Model.Contract.AdvancePayment.ToString("N2", culture) lei
+            </dd>
+
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9">
+                @Model.Contract.Status
+            </dd>
+
+        </dl>
+
+        <form method="post" class="mt-4">
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.Contract.ID" />
+
+            <input type="submit"
+                   value="Șterge contractul"
+                   class="btn btn-danger" />
+
+            <a asp-page="./Index"
+               class="btn btn-secondary">
+                Anulează
+            </a>
+
+        </form>
+
+    </div>
+</div>

@@ -1,0 +1,136 @@
+@page
+@model EverAfter.Web.Pages.ContractPages.IndexModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Contracte";
+    var culture = CultureInfo.GetCultureInfo("ro-RO");
+}
+
+<h1>Contracte</h1>
+<hr />
+
+<p>
+    <a asp-page="./Create" class="btn btn-primary">
+        + Adaugă contract
+    </a>
+</p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+
+        <thead class="table-light">
+            <tr>
+                <th>Nuntă</th>
+                <th>Furnizor</th>
+                <th>Data contractului</th>
+                <th>Valoare contract</th>
+                <th>Avans plătit</th>
+                <th>Rest de plată</th>
+                <th>Status</th>
+                <th>Acțiuni</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.Contract)
+            {
+                <tr>
+                    <td>
+                        @item.Wedding?.BrideName
+                        &amp;
+                        @item.Wedding?.GroomName
+                    </td>
+
+                    <td>
+                        @item.Supplier?.Name
+                    </td>
+
+                    <td>
+                        @item.ContractDate.ToString("dd.MM.yyyy")
+                    </td>
+
+                    <td class="text-nowrap">
+                        @item.TotalPrice.ToString("N2", culture) lei
+                    </td>
+
+                    <td class="text-nowrap">
+                        @item.AdvancePayment.ToString("N2", culture) lei
+                    </td>
+
+                    <td class="text-nowrap">
+                        @if (item.Status == "Anulat")
+                        {
+                            <span>—</span>
+                        }
+                        else
+                        {
+                            @((item.TotalPrice - item.AdvancePayment)
+                                .ToString("N2", culture))
+                            <span>lei</span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (item.Status == "Semnat")
+                        {
+                            <span class="badge bg-primary">
+                                Semnat
+                            </span>
+                        }
+                        else if (item.Status == "Finalizat")
+                        {
+                            <span class="badge bg-success">
+                                Finalizat
+                            </span>
+                        }
+                        else if (item.Status == "Anulat")
+                        {
+                            <span class="badge bg-danger">
+                                Anulat
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                @item.Status
+                            </span>
+                        }
+                    </td>
+
+                    <td>
+                        <div class="d-flex gap-2">
+
+                            <a asp-page="./Edit"
+                               asp-route-id="@item.ID"
+                               class="btn btn-outline-primary btn-sm">
+                                Modifică
+                            </a>
+
+                            <a asp-page="./Details"
+                               asp-route-id="@item.ID"
+                               class="btn btn-outline-secondary btn-sm">
+                                Detalii
+                            </a>
+
+                            <a asp-page="./Delete"
+                               asp-route-id="@item.ID"
+                               class="btn btn-outline-danger btn-sm">
+                                Șterge
+                            </a>
+
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>
+
+@if (Model.Contract.Count == 0)
+{
+    <div class="alert alert-info">
+        Nu există contracte înregistrate momentan.
+    </div>
+}

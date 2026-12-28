@@ -1,4 +1,8 @@
+using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("EverAfterWebContext") ?? throw new InvalidOperationException("Connection string 'EverAfterWebContext' not found.");
+
+builder.Services.AddDbContext<EverAfterWebContext>(options => options.UseSqlServer(connectionString));
 
 // Add services to the container.
 builder.Services.AddRazorPages();

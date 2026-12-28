@@ -1,0 +1,92 @@
+@page
+@model EverAfter.Web.Pages.WeddingPages.IndexModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Nunți";
+    var culture = CultureInfo.GetCultureInfo("ro-RO");
+}
+
+<h1>Nunți</h1>
+<hr />
+
+<p>
+    <a asp-page="./Create" class="btn btn-primary">
+        + Adaugă nuntă
+    </a>
+</p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+
+        <thead class="table-light">
+            <tr>
+                <th>Mireasă</th>
+                <th>Mire</th>
+                <th>Data nunții</th>
+                <th>Buget total</th>
+                <th>Locație</th>
+                <th>Acțiuni</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.Wedding)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(model => item.BrideName)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(model => item.GroomName)
+                    </td>
+
+                    <td>
+                        @item.WeddingDate.ToString("dd.MM.yyyy")
+                    </td>
+
+                    <td class="text-nowrap">
+                        @item.Budget.ToString("N2", culture) lei
+                    </td>
+
+                    <td>
+                        @(item.Location?.Name ?? "Nespecificată")
+                    </td>
+
+                    <td>
+                        <div class="d-flex gap-2">
+
+                            <a asp-page="./Edit"
+                               asp-route-id="@item.ID"
+                               class="btn btn-outline-primary btn-sm">
+                                Modifică
+                            </a>
+
+                            <a asp-page="./Details"
+                               asp-route-id="@item.ID"
+                               class="btn btn-outline-secondary btn-sm">
+                                Detalii
+                            </a>
+
+                            <a asp-page="./Delete"
+                               asp-route-id="@item.ID"
+                               class="btn btn-outline-danger btn-sm">
+                                Șterge
+                            </a>
+
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>
+
+@if (Model.Wedding.Count == 0)
+{
+    <div class="alert alert-info">
+        Nu există nunți înregistrate momentan.
+    </div>
+}

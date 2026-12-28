@@ -1,0 +1,115 @@
+@page
+@model EverAfter.Web.Pages.WeddingPages.EditModel
+
+@{
+    ViewData["Title"] = "Modifică nunta";
+}
+
+<h1>Modifică nunta</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form method="post" asp-route-id="@Model.Wedding.ID">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <input type="hidden" asp-for="Wedding.ID" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Wedding.BrideName"
+                       class="control-label"></label>
+                <span class="text-danger">*</span>
+
+                <input asp-for="Wedding.BrideName"
+                       class="form-control" />
+
+                <span asp-validation-for="Wedding.BrideName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Wedding.GroomName"
+                       class="control-label"></label>
+                <span class="text-danger">*</span>
+
+                <input asp-for="Wedding.GroomName"
+                       class="form-control" />
+
+                <span asp-validation-for="Wedding.GroomName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Wedding.WeddingDate"
+                       class="control-label"></label>
+                <span class="text-danger">*</span>
+
+                <input asp-for="Wedding.WeddingDate"
+                       class="form-control"
+                       type="date" />
+
+                <span asp-validation-for="Wedding.WeddingDate"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Wedding.Budget"
+                       class="control-label"></label>
+                <span class="text-danger">*</span>
+
+                <div class="input-group">
+                    <input asp-for="Wedding.Budget"
+                           class="form-control"
+                           type="number"
+                           min="1"
+                           step="0.01" />
+
+                    <span class="input-group-text">lei</span>
+                </div>
+
+                <span asp-validation-for="Wedding.Budget"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Wedding.LocationID"
+                       class="control-label"></label>
+                <span class="text-danger">*</span>
+
+                <select asp-for="Wedding.LocationID"
+                        class="form-select"
+                        asp-items="ViewBag.LocationID">
+
+                    <option value="">Selectați locația</option>
+
+                </select>
+
+                <span asp-validation-for="Wedding.LocationID"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+
+                <input type="submit"
+                       value="Salvează modificările"
+                       class="btn btn-primary" />
+
+                <a asp-page="./Index"
+                   class="btn btn-secondary">
+                    Înapoi la listă
+                </a>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,142 @@
+@page
+@model EverAfter.Web.Pages.ContractPages.EditModel
+
+@{
+    ViewData["Title"] = "Modifică contractul";
+}
+
+<h1>Modifică contractul</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form method="post" asp-route-id="@Model.Contract.ID">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <input type="hidden" asp-for="Contract.ID" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Contract.WeddingID"
+                       class="control-label"></label>
+                <span class="text-danger">*</span>
+
+                <select asp-for="Contract.WeddingID"
+                        class="form-select"
+                        asp-items="ViewBag.WeddingID">
+                    <option value="">Selectați nunta</option>
+                </select>
+
+                <span asp-validation-for="Contract.WeddingID"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Contract.SupplierID"
+                       class="control-label"></label>
+                <span class="text-danger">*</span>
+
+                <select asp-for="Contract.SupplierID"
+                        class="form-select"
+                        asp-items="ViewBag.SupplierID">
+                    <option value="">Selectați furnizorul</option>
+                </select>
+
+                <span asp-validation-for="Contract.SupplierID"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Contract.ContractDate"
+                       class="control-label"></label>
+                <span class="text-danger">*</span>
+
+                <input asp-for="Contract.ContractDate"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="Contract.ContractDate"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Contract.TotalPrice"
+                       class="control-label"></label>
+                <span class="text-danger">*</span>
+
+                <div class="input-group">
+                    <input asp-for="Contract.TotalPrice"
+                           class="form-control"
+                           type="number"
+                           min="1"
+                           step="0.01" />
+
+                    <span class="input-group-text">lei</span>
+                </div>
+
+                <span asp-validation-for="Contract.TotalPrice"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Contract.AdvancePayment"
+                       class="control-label"></label>
+                <span class="text-danger">*</span>
+
+                <div class="input-group">
+                    <input asp-for="Contract.AdvancePayment"
+                           class="form-control"
+                           type="number"
+                           min="0"
+                           step="0.01" />
+
+                    <span class="input-group-text">lei</span>
+                </div>
+
+                <span asp-validation-for="Contract.AdvancePayment"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Contract.Status"
+                       class="control-label"></label>
+                <span class="text-danger">*</span>
+
+                <select asp-for="Contract.Status"
+                        class="form-select">
+
+                    <option value="">Selectați statusul</option>
+                    <option value="Semnat">Semnat</option>
+                    <option value="Finalizat">Finalizat</option>
+                    <option value="Anulat">Anulat</option>
+
+                </select>
+
+                <span asp-validation-for="Contract.Status"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+
+                <input type="submit"
+                       value="Salvează modificările"
+                       class="btn btn-primary" />
+
+                <a asp-page="./Index"
+                   class="btn btn-secondary">
+                    Înapoi la listă
+                </a>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

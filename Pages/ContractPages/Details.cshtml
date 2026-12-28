@@ -1,0 +1,132 @@
+@page
+@model EverAfter.Web.Pages.ContractPages.DetailsModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Detalii contract";
+    var culture = CultureInfo.GetCultureInfo("ro-RO");
+
+    var remainingAmount = Model.Contract.TotalPrice
+        - Model.Contract.AdvancePayment;
+}
+
+<h1>Detalii contract</h1>
+<hr />
+
+<div class="row">
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <h4>Informații contract</h4>
+                <hr />
+
+                <p>
+                    <strong>Nuntă:</strong>
+                    @Model.Contract.Wedding?.BrideName
+                    &amp;
+                    @Model.Contract.Wedding?.GroomName
+                </p>
+
+                <p>
+                    <strong>Data contractului:</strong>
+                    @Model.Contract.ContractDate.ToString("dd.MM.yyyy")
+                </p>
+
+                <p>
+                    <strong>Furnizor:</strong>
+                    @Model.Contract.Supplier?.Name
+                </p>
+
+                <p>
+                    <strong>Categorie:</strong>
+                    @Model.Contract.Supplier?.Category
+                </p>
+
+                <p>
+                    <strong>Telefon:</strong>
+                    @Model.Contract.Supplier?.Phone
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    @Model.Contract.Supplier?.Email
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+
+                    @if (Model.Contract.Status == "Semnat")
+                    {
+                        <span class="badge bg-primary">Semnat</span>
+                    }
+                    else if (Model.Contract.Status == "Finalizat")
+                    {
+                        <span class="badge bg-success">Finalizat</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+                            @Model.Contract.Status
+                        </span>
+                    }
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <h4>Situația financiară</h4>
+                <hr />
+
+                <p>
+                    <strong>Valoare contract:</strong>
+                    @Model.Contract.TotalPrice.ToString("N2", culture) lei
+                </p>
+
+                <p>
+                    <strong>Avans plătit:</strong>
+                    @Model.Contract.AdvancePayment.ToString("N2", culture) lei
+                </p>
+
+                <hr />
+
+                @if (Model.Contract.Status != "Anulat")
+                {
+                    <h5 class="text-success">
+                        Rest de plată:
+                        @remainingAmount.ToString("N2", culture) lei
+                    </h5>
+                }
+                else
+                {
+                    <div class="alert alert-danger">
+                        Acest contract a fost anulat.
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mb-4">
+
+    <a asp-page="./Edit"
+       asp-route-id="@Model.Contract.ID"
+       class="btn btn-primary">
+        Modifică
+    </a>
+
+    <a asp-page="./Index"
+       class="btn btn-secondary">
+        Înapoi la listă
+    </a>
+
+</div>

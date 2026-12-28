@@ -1,0 +1,102 @@
+@page
+@model EverAfter.Web.Pages.WeddingPages.DeleteModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Șterge nunta";
+    var culture = CultureInfo.GetCultureInfo("ro-RO");
+}
+
+<h1>Șterge nunta</h1>
+<hr />
+
+@if (Model.HasRelatedData)
+{
+    <div class="alert alert-warning">
+        Această nuntă nu poate fi ștearsă deoarece are
+        contracte, invitați sau mese asociate.
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        Ești sigur că dorești să ștergi această nuntă?
+        Această acțiune este ireversibilă.
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h4 class="card-title mb-4">
+            @Model.Wedding.BrideName &amp; @Model.Wedding.GroomName
+        </h4>
+
+        <dl class="row">
+
+            <dt class="col-sm-3">
+                Mireasă
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Wedding.BrideName
+            </dd>
+
+            <dt class="col-sm-3">
+                Mire
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Wedding.GroomName
+            </dd>
+
+            <dt class="col-sm-3">
+                Data nunții
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Wedding.WeddingDate.ToString("dd.MM.yyyy")
+            </dd>
+
+            <dt class="col-sm-3">
+                Buget total
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Wedding.Budget.ToString("N2", culture) lei
+            </dd>
+
+            <dt class="col-sm-3">
+                Locație
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Wedding.Location?.Name
+            </dd>
+
+            <dt class="col-sm-3">
+                Oraș
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Wedding.Location?.City
+            </dd>
+
+        </dl>
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <form method="post" class="mt-4">
+
+            <input type="hidden" name="id" value="@Model.Wedding.ID" />
+
+            @if (!Model.HasRelatedData)
+            {
+                <input type="submit"
+                       value="Șterge nunta"
+                       class="btn btn-danger" />
+            }
+
+            <a asp-page="./Index"
+               class="btn btn-secondary">
+                Înapoi la listă
+            </a>
+
+        </form>
+
+    </div>
+</div>

@@ -1,0 +1,185 @@
+@page
+@model EverAfter.Web.Pages.WeddingPages.DetailsModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Detalii nuntă";
+    var culture = CultureInfo.GetCultureInfo("ro-RO");
+}
+
+<h1>Detalii nuntă</h1>
+<hr />
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body text-center">
+
+        <h2 class="mb-3">
+            @Model.Wedding.BrideName &amp; @Model.Wedding.GroomName
+        </h2>
+
+        <p class="text-muted fs-5">
+            @Model.Wedding.WeddingDate.ToString("dd MMMM yyyy", culture)
+        </p>
+
+    </div>
+</div>
+
+<div class="row">
+
+    <!-- Informații despre nuntă -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <h4 class="card-title">Informații despre nuntă</h4>
+                <hr />
+
+                <p>
+                    <strong>Mireasă:</strong>
+                    @Model.Wedding.BrideName
+                </p>
+
+                <p>
+                    <strong>Mire:</strong>
+                    @Model.Wedding.GroomName
+                </p>
+
+                <p>
+                    <strong>Data nunții:</strong>
+                    @Model.Wedding.WeddingDate.ToString("dd.MM.yyyy")
+                </p>
+
+                <p>
+                    <strong>Locație:</strong>
+                    @Model.Wedding.Location?.Name
+                </p>
+
+                <p>
+                    <strong>Adresă:</strong>
+                    @Model.Wedding.Location?.Address
+                </p>
+
+                <p>
+                    <strong>Oraș:</strong>
+                    @Model.Wedding.Location?.City
+                </p>
+
+                <p>
+                    <strong>Capacitate locație:</strong>
+                    @Model.Wedding.Location?.Capacity persoane
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Situația financiară -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <h4 class="card-title">Situația financiară</h4>
+                <hr />
+
+                <p>
+                    <strong>Buget total:</strong>
+                    @Model.Wedding.Budget.ToString("N2", culture) lei
+                </p>
+
+                <p>
+                    <strong>Cost locație:</strong>
+                    @Model.LocationPrice.ToString("N2", culture) lei
+                </p>
+
+                <p>
+                    <strong>Valoare contracte:</strong>
+                    @Model.TotalContracts.ToString("N2", culture) lei
+                </p>
+
+                <p>
+                    <strong>Avansuri plătite:</strong>
+                    @Model.TotalAdvance.ToString("N2", culture) lei
+                </p>
+
+                <p>
+                    <strong>Cheltuieli totale:</strong>
+                    @Model.TotalExpenses.ToString("N2", culture) lei
+                </p>
+
+                <hr />
+
+                <h5 class="@(Model.RemainingBudget >= 0
+                    ? "text-success" : "text-danger")">
+
+                    Buget rămas:
+                    @Model.RemainingBudget.ToString("N2", culture) lei
+
+                </h5>
+
+                @if (Model.RemainingBudget < 0)
+                {
+                    <div class="alert alert-danger mt-3">
+                        Bugetul alocat nunții a fost depășit!
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Invitați și organizare -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <h4 class="card-title">Invitați și organizare</h4>
+        <hr />
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+                <h2>@Model.TotalGuests</h2>
+                <p>Total invitați</p>
+            </div>
+
+            <div class="col-md-3">
+                <h2 class="text-success">
+                    @Model.ConfirmedGuests
+                </h2>
+                <p>Invitați confirmați</p>
+            </div>
+
+            <div class="col-md-3">
+                <h2 class="text-warning">
+                    @Model.PendingGuests
+                </h2>
+                <p>În așteptare</p>
+            </div>
+
+            <div class="col-md-3">
+                <h2 class="text-primary">
+                    @Model.TotalTables
+                </h2>
+                <p>Număr mese</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="mb-4">
+
+    <a asp-page="./Edit"
+       asp-route-id="@Model.Wedding.ID"
+       class="btn btn-primary">
+        Modifică
+    </a>
+
+    <a asp-page="./Index"
+       class="btn btn-secondary">
+        Înapoi la listă
+    </a>
+
+</div>

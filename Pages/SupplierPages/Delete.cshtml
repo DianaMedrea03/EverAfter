@@ -1,0 +1,75 @@
+@page
+@model EverAfter.Web.Pages.SupplierPages.DeleteModel
+
+@{
+    ViewData["Title"] = "Șterge furnizorul";
+}
+
+<h1>Șterge furnizorul</h1>
+<hr />
+
+<div class="alert alert-danger">
+    Ești sigur că dorești să ștergi acest furnizor?
+    Această acțiune este ireversibilă.
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h4 class="card-title mb-4">
+            @Model.Supplier.Name
+        </h4>
+
+        <dl class="row">
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Supplier.Name)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Supplier.Name)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Supplier.Category)
+            </dt>
+            <dd class="col-sm-9">
+                <span class="badge bg-secondary">
+                    @Html.DisplayFor(model => model.Supplier.Category)
+                </span>
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Supplier.Phone)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Supplier.Phone)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Supplier.Email)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Supplier.Email)
+            </dd>
+
+        </dl>
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <form method="post" class="mt-4">
+
+            <input type="hidden" name="id" value="@Model.Supplier.ID" />
+
+            <input type="submit"
+                   value="Șterge furnizorul"
+                   class="btn btn-danger" />
+
+            <a asp-page="./Index"
+               class="btn btn-secondary">
+                Anulează
+            </a>
+
+        </form>
+
+    </div>
+</div>

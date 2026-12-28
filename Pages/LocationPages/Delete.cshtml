@@ -1,0 +1,80 @@
+@page
+@model EverAfter.Web.Pages.LocationPages.DeleteModel
+
+@{
+    ViewData["Title"] = "Șterge locația";
+}
+
+<h1>Șterge locația</h1>
+<hr />
+
+<div class="alert alert-danger">
+    Ești sigur că dorești să ștergi această locație?
+    Această acțiune este ireversibilă.
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h4 class="card-title mb-4">
+            @Model.Location.Name
+        </h4>
+
+        <dl class="row">
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Location.Name)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Location.Name)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Location.Address)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Location.Address)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Location.City)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Location.City)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Location.Capacity)
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Location.Capacity persoane
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Location.Price)
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Location.Price.ToString("N2") lei
+            </dd>
+
+        </dl>
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <form method="post" class="mt-4">
+
+            <input type="hidden" asp-for="Location.ID" />
+
+            <input type="submit"
+                   value="Șterge locația"
+                   class="btn btn-danger" />
+
+            <a asp-page="./Index"
+               class="btn btn-secondary">
+                Anulează
+            </a>
+
+        </form>
+
+    </div>
+</div>

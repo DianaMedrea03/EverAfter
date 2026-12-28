@@ -1,0 +1,72 @@
+@page
+@model EverAfter.Web.Pages.SupplierPages.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalii furnizor";
+}
+
+<h1>Detalii furnizor</h1>
+<hr />
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h4 class="card-title mb-4">
+            @Model.Supplier.Name
+        </h4>
+
+        <dl class="row">
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Supplier.Name)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Supplier.Name)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Supplier.Category)
+            </dt>
+            <dd class="col-sm-9">
+                <span class="badge bg-secondary">
+                    @Html.DisplayFor(model => model.Supplier.Category)
+                </span>
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Supplier.Phone)
+            </dt>
+            <dd class="col-sm-9">
+                <a href="tel:@Model.Supplier.Phone">
+                    @Html.DisplayFor(model => model.Supplier.Phone)
+                </a>
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Supplier.Email)
+            </dt>
+            <dd class="col-sm-9">
+                <a href="mailto:@Model.Supplier.Email">
+                    @Html.DisplayFor(model => model.Supplier.Email)
+                </a>
+            </dd>
+
+        </dl>
+
+        <div class="mt-4">
+
+            <a asp-page="./Edit"
+               asp-route-id="@Model.Supplier.ID"
+               class="btn btn-primary">
+                Modifică
+            </a>
+
+            <a asp-page="./Index"
+               class="btn btn-secondary">
+                Înapoi la listă
+            </a>
+
+        </div>
+
+    </div>
+</div>
