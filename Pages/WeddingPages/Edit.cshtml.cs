@@ -3,22 +3,27 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
+using Microsoft.AspNetCore.Identity;
 using EverAfter.Web.Models;
+using EverAfter.Web.Data;
 
 namespace EverAfter.Web.Pages.WeddingPages;
 
 public class EditModel : PageModel
 {
     private readonly EverAfterWebContext _context;
+    private readonly UserManager<ApplicationUser> _userManager;
 
-    public EditModel(EverAfterWebContext context)
+    public EditModel(
+        EverAfterWebContext context,
+        UserManager<ApplicationUser> userManager)
     {
         _context = context;
+        _userManager = userManager;
     }
 
     public Wedding Wedding { get; set; } = default!;
 
-    // Încărcarea locațiilor din baza de date
     private async Task LoadLocationsAsync()
     {
         var locations = await _context.Location
@@ -27,6 +32,25 @@ public class EditModel : PageModel
 
         ViewData["LocationID"] = new SelectList(
             locations, "ID", "Name", Wedding.LocationID);
+    }
+
+    private async Task LoadUsersAsync()
+    {
+        var users = await _userManager.GetUsersInRoleAsync("Miri");
+
+        var miri = users
+            .OrderBy(u => u.FirstName)
+            .ThenBy(u => u.LastName)
+            .Select(u => new
+            {
+                Id = u.Id,
+                FullName = u.FirstName + " " + u.LastName
+                    + " (" + u.Email + ")"
+            })
+            .ToList();
+
+        ViewData["UserID"] = new SelectList(
+            miri, "Id", "FullName", Wedding.UserID);
     }
 
     public async Task<IActionResult> OnGetAsync(int? id)
@@ -47,6 +71,7 @@ public class EditModel : PageModel
         Wedding = wedding;
 
         await LoadLocationsAsync();
+        await LoadUsersAsync();
 
         return Page();
     }
@@ -70,7 +95,6 @@ public class EditModel : PageModel
 
         var originalDate = Wedding.WeddingDate.Date;
 
-        // Actualizarea câmpurilor permise
         await TryUpdateModelAsync<Wedding>(
             Wedding,
             "Wedding",
@@ -78,9 +102,9 @@ public class EditModel : PageModel
             w => w.GroomName,
             w => w.WeddingDate,
             w => w.Budget,
-            w => w.LocationID);
+            w => w.LocationID,
+            w => w.UserID);
 
-        // Validarea datei nunții
         if (Wedding.WeddingDate.Date != originalDate &&
             Wedding.WeddingDate.Date <= DateTime.Today)
         {
@@ -88,7 +112,6 @@ public class EditModel : PageModel
                 "Noua dată a nunții trebuie să fie în viitor.");
         }
 
-        // Verificarea locației selectate
         if (Wedding.LocationID.HasValue)
         {
             bool locationExists = await _context.Location
@@ -101,8 +124,19 @@ public class EditModel : PageModel
             }
         }
 
-        // Verificarea disponibilității locației
-        // Excludem nunta pe care o modificăm
+        if (!string.IsNullOrEmpty(Wedding.UserID))
+        {
+            var user = await _userManager.FindByIdAsync(
+                Wedding.UserID);
+
+            if (user == null ||
+                !await _userManager.IsInRoleAsync(user, "Miri"))
+            {
+                ModelState.AddModelError("Wedding.UserID",
+                    "Contul mirilor selectat nu este valid.");
+            }
+        }
+
         if (ModelState.IsValid)
         {
             bool locationReserved = await _context.Wedding
@@ -121,6 +155,8 @@ public class EditModel : PageModel
         if (!ModelState.IsValid)
         {
             await LoadLocationsAsync();
+            await LoadUsersAsync();
+
             return Page();
         }
 
@@ -149,6 +185,8 @@ public class EditModel : PageModel
                 "Această locație este deja rezervată pentru data selectată.");
 
             await LoadLocationsAsync();
+            await LoadUsersAsync();
+
             return Page();
         }
 

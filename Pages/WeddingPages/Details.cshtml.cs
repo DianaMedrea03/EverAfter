@@ -1,20 +1,28 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using EverAfter.Web.Models;
+using EverAfter.Web.Data;
 
 namespace EverAfter.Web.Pages.WeddingPages;
 
 public class DetailsModel : PageModel
 {
     private readonly EverAfterWebContext _context;
+    private readonly UserManager<ApplicationUser> _userManager;
 
-    public DetailsModel(EverAfterWebContext context)
+    public DetailsModel(
+        EverAfterWebContext context,
+        UserManager<ApplicationUser> userManager)
     {
         _context = context;
+        _userManager = userManager;
     }
 
     public Wedding Wedding { get; set; } = default!;
+
+    public ApplicationUser? WeddingUser { get; set; }
 
     public decimal LocationPrice { get; set; }
 
@@ -57,10 +65,14 @@ public class DetailsModel : PageModel
 
         Wedding = wedding;
 
-        // Costul locației
+        if (!string.IsNullOrEmpty(Wedding.UserID))
+        {
+            WeddingUser = await _userManager
+                .FindByIdAsync(Wedding.UserID);
+        }
+
         LocationPrice = Wedding.Location?.Price ?? 0;
 
-        // Excludem contractele anulate
         var activeContracts = Wedding.Contracts
             .Where(c => c.Status != "Anulat")
             .ToList();
@@ -71,12 +83,10 @@ public class DetailsModel : PageModel
         TotalAdvance = activeContracts
             .Sum(c => c.AdvancePayment);
 
-        // Calcularea bugetului
         TotalExpenses = LocationPrice + TotalContracts;
 
         RemainingBudget = Wedding.Budget - TotalExpenses;
 
-        // Statistici invitați
         TotalGuests = Wedding.Guests.Count;
 
         ConfirmedGuests = Wedding.Guests

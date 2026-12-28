@@ -26,7 +26,6 @@
 
 <div class="row">
 
-    <!-- Informații despre nuntă -->
     <div class="col-md-6 mb-4">
         <div class="card shadow-sm h-100">
             <div class="card-body">
@@ -72,8 +71,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Situația financiară -->
     <div class="col-md-6 mb-4">
         <div class="card shadow-sm h-100">
             <div class="card-body">
@@ -128,8 +125,61 @@
     </div>
 
 </div>
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
 
-<!-- Invitați și organizare -->
+        <h4 class="card-title">Contul mirilor</h4>
+        <hr />
+
+        @if (Model.WeddingUser != null)
+        {
+            <div class="row">
+
+                <div class="col-md-5">
+                    <p class="mb-1">
+                        <strong>Nume și prenume</strong>
+                    </p>
+
+                    <p>
+                        @Model.WeddingUser.FirstName
+                        @Model.WeddingUser.LastName
+                    </p>
+                </div>
+
+                <div class="col-md-5">
+                    <p class="mb-1">
+                        <strong>Adresă de email</strong>
+                    </p>
+
+                    <p>
+                        <a href="mailto:@Model.WeddingUser.Email">
+                            @Model.WeddingUser.Email
+                        </a>
+                    </p>
+                </div>
+
+                <div class="col-md-2">
+                    <p class="mb-1">
+                        <strong>Status</strong>
+                    </p>
+
+                    <span class="badge bg-success">
+                        Cont asociat
+                    </span>
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info mb-0">
+                Această nuntă nu are un cont de miri asociat.
+            </div>
+        }
+
+    </div>
+</div>
+
 <div class="card shadow-sm mb-4">
     <div class="card-body">
 

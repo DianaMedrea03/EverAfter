@@ -33,6 +33,7 @@ public class Wedding
 
     public Location? Location { get; set; }
 
+    [Display(Name = "Contul mirilor")]
     public string? UserID { get; set; }
 
     // Relația cu tabelul Contract
