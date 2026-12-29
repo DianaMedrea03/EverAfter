@@ -25,11 +25,22 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 })
 .AddRoles<IdentityRole>()
 .AddEntityFrameworkStores<EverAfterIdentityContext>();
+builder.Services.AddAuthentication()
+    .AddBearerToken(IdentityConstants.BearerScheme);
 
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("DoarOrganizator", policy =>
         policy.RequireRole("Organizator"));
+
+    options.AddPolicy("DoarMiriMobile", policy =>
+    {
+        policy.AddAuthenticationSchemes(
+            IdentityConstants.BearerScheme);
+
+        policy.RequireAuthenticatedUser();
+        policy.RequireRole("Miri");
+    });
 });
 
 builder.Services.AddRazorPages(options =>
@@ -46,7 +57,7 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizeFolder(
         "/ContractPages", "DoarOrganizator");
 });
-
+builder.Services.AddControllers();
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -61,7 +72,7 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
-
+app.MapControllers();
 app.MapStaticAssets();
 
 app.MapRazorPages()
