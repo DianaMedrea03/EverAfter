@@ -52,6 +52,31 @@ public class AuthController : ControllerBase
 
         return new EmptyResult();
     }
+
+    [Authorize(Policy = "DoarMiriMobile")]
+    [HttpGet("me")]
+    public async Task<IActionResult> GetProfile()
+    {
+        var user = await _userManager.GetUserAsync(User);
+
+        if (user == null)
+        {
+            return Unauthorized();
+        }
+
+        if (!await _userManager.IsInRoleAsync(user, "Miri"))
+        {
+            return Forbid(IdentityConstants.BearerScheme);
+        }
+
+        return Ok(new
+        {
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            Email = user.Email,
+            Role = "Miri"
+        });
+    }
 }
 
 public class LoginInput

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:EverAfter.Mobile.Models"
+             x:Class="EverAfter.Mobile.Views.WeddingTablesPage"
+             BackgroundColor="#FAF6EE"
+             Shell.NavBarIsVisible="False"
+             Title="Mese">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*"
+          Padding="22,30,22,10"
+          RowSpacing="15">
+
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="8">
+
+            <Label Text="Organizarea meselor"
+                   FontFamily="{OnPlatform Android=cursive, WinUI='Segoe Script'}"
+                   FontSize="40"
+                   TextColor="#48191F"
+                   HorizontalTextAlignment="Center"/>
+
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="12">
+
+                <BoxView Color="#B49A70"
+                         WidthRequest="60"
+                         HeightRequest="1"
+                         VerticalOptions="Center"/>
+
+                <Label Text="◆"
+                       FontSize="12"
+                       TextColor="#B49A70"/>
+
+                <BoxView Color="#B49A70"
+                         WidthRequest="60"
+                         HeightRequest="1"
+                         VerticalOptions="Center"/>
+
+            </HorizontalStackLayout>
+
+            <Label Text="Un loc special pentru fiecare invitat."
+                   FontSize="14"
+                   FontAttributes="Italic"
+                   TextColor="#59583D"
+                   HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+
+        <Picker Grid.Row="1"
+                x:Name="WeddingPicker"
+                Title="Selectează nunta"
+                TitleColor="#756B60"
+                TextColor="#48191F"
+                BackgroundColor="#FFFDF9"
+                ItemDisplayBinding="{Binding CoupleName}"
+                SelectedIndexChanged="OnWeddingSelected"/>
+
+        <Border Grid.Row="2"
+                BackgroundColor="#48191F"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 16"
+                Padding="15">
+
+            <Grid ColumnDefinitions="*,*,*">
+
+                <VerticalStackLayout Grid.Column="0"
+                                     Spacing="5">
+
+                    <Label x:Name="TotalTablesLabel"
+                           Text="0"
+                           FontSize="26"
+                           TextColor="#FAF6EE"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="Mese"
+                           FontSize="12"
+                           TextColor="#E5D8C4"
+                           HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Spacing="5">
+
+                    <Label x:Name="TotalSeatsLabel"
+                           Text="0"
+                           FontSize="26"
+                           TextColor="#FAF6EE"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="Locuri totale"
+                           FontSize="12"
+                           TextColor="#E5D8C4"
+                           HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2"
+                                     Spacing="5">
+
+                    <Label x:Name="AvailableSeatsLabel"
+                           Text="0"
+                           FontSize="26"
+                           TextColor="#FAF6EE"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="Locuri libere"
+                           FontSize="12"
+                           TextColor="#E5D8C4"
+                           HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+        </Border>
+
+        <VerticalStackLayout Grid.Row="3"
+                             Spacing="8">
+
+            <Button x:Name="AddButton"
+                    Text="+ Adaugă masă"
+                    BackgroundColor="#59583D"
+                    TextColor="#FFFDF9"
+                    CornerRadius="10"
+                    HeightRequest="48"
+                    Clicked="OnAddClicked"/>
+
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               Color="#48191F"
+                               IsRunning="False"
+                               IsVisible="False"/>
+
+            <Label x:Name="MessageLabel"
+                   TextColor="#48191F"
+                   HorizontalTextAlignment="Center"
+                   FontSize="14"
+                   IsVisible="False"/>
+
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="4"
+                        x:Name="TablesCollection"
+                        SelectionMode="None">
+
+            <CollectionView.ItemsLayout>
+
+                <LinearItemsLayout Orientation="Vertical"
+                                   ItemSpacing="15"/>
+
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:WeddingTable">
+
+                    <Border BackgroundColor="#FFFDF9"
+                            Stroke="#E5D8C4"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 18"
+                            Padding="20">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Label Text="{Binding TableName}"
+                                   FontSize="23"
+                                   FontAttributes="Bold"
+                                   TextColor="#48191F"/>
+
+                            <BoxView HeightRequest="1"
+                                     Color="#E5D8C4"/>
+
+                            <Label Text="{Binding SeatsInfo}"
+                                   FontSize="14"
+                                   TextColor="#40352D"/>
+
+                            <ProgressBar Progress="{Binding OccupancyProgress}"
+                                         ProgressColor="#777653"
+                                         BackgroundColor="#E8E8DC"
+                                         HeightRequest="8"/>
+
+                            <Label Text="{Binding AvailableSeatsInfo}"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#59583D"/>
+
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="12"
+                                  Margin="0,8,0,0">
+
+                                <Button Grid.Column="0"
+                                        Text="Modifică"
+                                        BackgroundColor="#48191F"
+                                        TextColor="#FFFDF9"
+                                        CornerRadius="9"
+                                        FontSize="14"
+                                        Clicked="OnEditClicked"/>
+
+                                <Button Grid.Column="1"
+                                        Text="Șterge"
+                                        BackgroundColor="Transparent"
+                                        BorderColor="#983F49"
+                                        BorderWidth="1"
+                                        TextColor="#983F49"
+                                        CornerRadius="9"
+                                        FontSize="14"
+                                        Clicked="OnDeleteClicked"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

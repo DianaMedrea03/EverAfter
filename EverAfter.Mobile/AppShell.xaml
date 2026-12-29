@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Shell
+    x:Class="EverAfter.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:EverAfter.Mobile"
+    xmlns:views="clr-namespace:EverAfter.Mobile.Views"
+    Title="Ever After"
+    FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="#48191F"
+    Shell.ForegroundColor="#FAF6EE"
+    Shell.TitleColor="#FAF6EE"
+    Shell.TabBarBackgroundColor="#FFFDF9"
+    Shell.TabBarForegroundColor="#48191F"
+    Shell.TabBarTitleColor="#48191F"
+    Shell.TabBarUnselectedColor="#777653"
+    Shell.TabBarDisabledColor="#B49A70">
+
+    <TabBar>
+
+        <ShellContent
+            Title="Acasă"
+            Icon="home_icon.png"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+
+        <ShellContent
+            Title="Nunta mea"
+            Icon="wedding_icon.png"
+            ContentTemplate="{DataTemplate views:WeddingPage}"
+            Route="WeddingPage" />
+
+        <ShellContent
+            Title="Invitați"
+            Icon="guests_icon.png"
+            ContentTemplate="{DataTemplate views:GuestsPage}"
+            Route="GuestsPage" />
+
+        <ShellContent
+            Title="Mese"
+            Icon="tables_icon.png"
+            ContentTemplate="{DataTemplate views:WeddingTablesPage}"
+            Route="WeddingTablesPage" />
+
+        <ShellContent
+            Title="Cont"
+            Icon="account_icon.png"
+            ContentTemplate="{DataTemplate views:AccountPage}"
+            Route="AccountPage" />
+
+    </TabBar>
+
+</Shell>

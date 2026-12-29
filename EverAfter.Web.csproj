@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>cfd45190-c529-4bc7-ad86-5c70d744857f</UserSecretsId>
+    <DefaultItemExcludes>$(DefaultItemExcludes);EverAfter.Mobile/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>

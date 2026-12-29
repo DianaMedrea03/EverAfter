@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="EverAfter.Mobile.Views.GuestFormPage"
+    BackgroundColor="#FAF6EE"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,35,24,30"
+                             Spacing="18">
+
+            <Label x:Name="PageTitleLabel"
+                   Text="Adaugă invitat"
+                   FontFamily="{OnPlatform Android=cursive, WinUI='Segoe Script'}"
+                   FontSize="40"
+                   TextColor="#48191F"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Alături de oamenii dragi"
+                   FontSize="15"
+                   FontAttributes="Italic"
+                   TextColor="#59583D"
+                   HorizontalTextAlignment="Center"/>
+
+            <Grid ColumnDefinitions="*,Auto,*"
+                  ColumnSpacing="12">
+
+                <BoxView HeightRequest="1"
+                         Color="#B49A70"
+                         VerticalOptions="Center"/>
+
+                <Label Grid.Column="1"
+                       Text="◆"
+                       TextColor="#B49A70"
+                       FontSize="14"/>
+
+                <BoxView Grid.Column="2"
+                         HeightRequest="1"
+                         Color="#B49A70"
+                         VerticalOptions="Center"/>
+            </Grid>
+
+            <Border BackgroundColor="#FFFDF9"
+                    Stroke="#E5D8C4"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Nume și prenume"
+                           TextColor="#48191F"
+                           FontAttributes="Bold"/>
+
+                    <Entry x:Name="FullNameEntry"
+                           Placeholder="Numele invitatului"
+                           TextColor="#40352D"
+                           PlaceholderColor="#A99B8B"
+                           MaxLength="100"/>
+
+                    <Label Text="Număr de telefon"
+                           TextColor="#48191F"
+                           FontAttributes="Bold"/>
+
+                    <Entry x:Name="PhoneEntry"
+                           Placeholder="07xxxxxxxx"
+                           Keyboard="Telephone"
+                           TextColor="#40352D"
+                           PlaceholderColor="#A99B8B"
+                           MaxLength="10"/>
+
+                    <Label Text="Status confirmare"
+                           TextColor="#48191F"
+                           FontAttributes="Bold"/>
+
+                    <Picker x:Name="StatusPicker"
+                            Title="Selectează statusul"
+                            TextColor="#40352D"
+                            TitleColor="#A99B8B"/>
+
+                    <Label Text="Tip meniu"
+                           TextColor="#48191F"
+                           FontAttributes="Bold"/>
+
+                    <Picker x:Name="MenuPicker"
+                            Title="Selectează meniul"
+                            TextColor="#40352D"
+                            TitleColor="#A99B8B"/>
+
+                    <Label Text="Repartizare la masă"
+                           TextColor="#48191F"
+                           FontAttributes="Bold"/>
+
+                    <Picker x:Name="TablePicker"
+                            Title="Selectează masa"
+                            TextColor="#40352D"
+                            TitleColor="#A99B8B"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="ErrorLabel"
+                   TextColor="#983F49"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center"
+                   IsVisible="False"/>
+
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               Color="#48191F"
+                               IsVisible="False"
+                               IsRunning="False"/>
+
+            <Button x:Name="SaveButton"
+                    Text="Salvează invitatul"
+                    BackgroundColor="#48191F"
+                    TextColor="White"
+                    FontSize="16"
+                    CornerRadius="14"
+                    HeightRequest="52"
+                    IsEnabled="False"
+                    Clicked="OnSaveClicked"/>
+
+            <Button x:Name="CancelButton"
+                    Text="Renunță"
+                    BackgroundColor="Transparent"
+                    TextColor="#59583D"
+                    BorderColor="#B49A70"
+                    BorderWidth="1"
+                    CornerRadius="14"
+                    HeightRequest="50"
+                    Clicked="OnCancelClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

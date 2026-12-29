@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EverAfter.Mobile.MainPage"
+             BackgroundColor="#FAF6EE"
+             Shell.NavBarIsVisible="False"
+             Title="Acasă">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="25,35,25,30"
+                             Spacing="18"
+                             MaximumWidthRequest="600">
+
+            <Label Text="WEDDING PLANNER"
+                   FontSize="12"
+                   CharacterSpacing="4"
+                   TextColor="#806743"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Ever After"
+                   FontFamily="{OnPlatform Android=cursive, WinUI='Segoe Script'}"
+                   FontSize="60"
+                   TextColor="#48191F"
+                   HorizontalTextAlignment="Center"/>
+
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="12">
+
+                <BoxView Color="#B49A70"
+                         WidthRequest="65"
+                         HeightRequest="1"
+                         VerticalOptions="Center"/>
+
+                <Label Text="◆"
+                       FontSize="12"
+                       TextColor="#B49A70"/>
+
+                <BoxView Color="#B49A70"
+                         WidthRequest="65"
+                         HeightRequest="1"
+                         VerticalOptions="Center"/>
+
+            </HorizontalStackLayout>
+
+            <Label Text="Fiecare poveste de iubire merită o nuntă de neuitat."
+                   FontSize="15"
+                   FontAttributes="Italic"
+                   TextColor="#59583D"
+                   HorizontalTextAlignment="Center"
+                   Margin="10,0,10,10"/>
+
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               Color="#48191F"
+                               IsRunning="False"
+                               IsVisible="False"/>
+
+            <Label x:Name="MessageLabel"
+                   TextColor="#48191F"
+                   FontSize="16"
+                   HorizontalTextAlignment="Center"
+                   IsVisible="False"/>
+
+            <VerticalStackLayout x:Name="WeddingSection"
+                                 Spacing="18"
+                                 IsVisible="False">
+
+                <Border BackgroundColor="#FFFDF9"
+                        Stroke="#E5D8C4"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="22">
+
+                    <Border.Shadow>
+                        <Shadow Brush="#48191F"
+                                Offset="0,5"
+                                Radius="15"
+                                Opacity="0.08"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label Text="NUNTA VOASTRĂ"
+                               FontSize="13"
+                               CharacterSpacing="3"
+                               TextColor="#806743"
+                               HorizontalTextAlignment="Center"/>
+
+                        <Label x:Name="BrideLabel"
+                               FontFamily="{OnPlatform Android=cursive, WinUI='Segoe Script'}"
+                               FontSize="34"
+                               TextColor="#48191F"
+                               HorizontalTextAlignment="Center"/>
+
+                        <Label Text="&amp;"
+                               FontSize="26"
+                               TextColor="#B49A70"
+                               HorizontalTextAlignment="Center"/>
+
+                        <Label x:Name="GroomLabel"
+                               FontFamily="{OnPlatform Android=cursive, WinUI='Segoe Script'}"
+                               FontSize="34"
+                               TextColor="#48191F"
+                               HorizontalTextAlignment="Center"/>
+
+                        <BoxView HeightRequest="1"
+                                 WidthRequest="130"
+                                 Color="#E5D8C4"
+                                 HorizontalOptions="Center"/>
+
+                        <Label x:Name="WeddingDateLabel"
+                               FontSize="19"
+                               TextColor="#59583D"
+                               HorizontalTextAlignment="Center"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Border BackgroundColor="#48191F"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="25">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label x:Name="CountdownTitleLabel"
+                               Text="PÂNĂ LA MARELE DA"
+                               FontSize="12"
+                               CharacterSpacing="3"
+                               TextColor="#E5D8C4"
+                               HorizontalTextAlignment="Center"/>
+
+                        <Label x:Name="DaysLabel"
+                               FontSize="55"
+                               TextColor="#FAF6EE"
+                               HorizontalTextAlignment="Center"/>
+
+                        <Label x:Name="DaysTextLabel"
+                               FontSize="16"
+                               TextColor="#E5D8C4"
+                               HorizontalTextAlignment="Center"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Border BackgroundColor="#E8E8DC"
+                        Stroke="#D6D6C1"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="22">
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label Text="BUGETUL NUNȚII"
+                               FontSize="12"
+                               CharacterSpacing="3"
+                               TextColor="#59583D"
+                               HorizontalTextAlignment="Center"/>
+
+                        <Label x:Name="BudgetLabel"
+                               FontSize="27"
+                               FontAttributes="Bold"
+                               TextColor="#48191F"
+                               HorizontalTextAlignment="Center"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Button Text="Vezi nunta mea"
+                        BackgroundColor="#48191F"
+                        TextColor="#FFFDF9"
+                        CornerRadius="10"
+                        HeightRequest="52"
+                        FontSize="16"
+                        Clicked="OnWeddingClicked"/>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

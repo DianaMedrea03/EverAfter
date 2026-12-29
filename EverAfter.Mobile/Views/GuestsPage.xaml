@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:EverAfter.Mobile.Models"
+    x:Class="EverAfter.Mobile.Views.GuestsPage"
+    BackgroundColor="#FAF6EE"
+    Shell.NavBarIsVisible="False">
+
+    <Grid Padding="20,25,20,10"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
+          RowSpacing="14">
+
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="6">
+
+            <Label Text="Invitații noștri"
+                   FontFamily="{OnPlatform Android=cursive, WinUI='Segoe Script'}"
+                   FontSize="40"
+                   TextColor="#48191F"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Oamenii care fac ziua noastră specială"
+                   FontSize="14"
+                   FontAttributes="Italic"
+                   TextColor="#59583D"
+                   HorizontalTextAlignment="Center"/>
+
+            <Grid ColumnDefinitions="*,Auto,*"
+                  ColumnSpacing="12">
+
+                <BoxView HeightRequest="1"
+                         Color="#B49A70"
+                         VerticalOptions="Center"/>
+
+                <Label Grid.Column="1"
+                       Text="◆"
+                       TextColor="#B49A70"/>
+
+                <BoxView Grid.Column="2"
+                         HeightRequest="1"
+                         Color="#B49A70"
+                         VerticalOptions="Center"/>
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                BackgroundColor="#FFFDF9"
+                Stroke="#E5D8C4"
+                StrokeShape="RoundRectangle 14"
+                Padding="12,3">
+
+            <Picker x:Name="WeddingPicker"
+                    Title="Selectează nunta"
+                    TitleColor="#A99B8B"
+                    TextColor="#40352D"
+                    ItemDisplayBinding="{Binding CoupleName}"
+                    SelectedIndexChanged="OnWeddingSelected"/>
+
+        </Border>
+
+        <Border Grid.Row="2"
+                BackgroundColor="#48191F"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="12,16">
+
+            <Grid ColumnDefinitions="*,*,*"
+                  ColumnSpacing="5">
+
+                <VerticalStackLayout Spacing="4">
+
+                    <Label x:Name="TotalGuestsLabel"
+                           Text="0"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="#FFFDF9"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="Invitați"
+                           FontSize="12"
+                           TextColor="#E5D8C4"
+                           HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Spacing="4">
+
+                    <Label x:Name="ConfirmedLabel"
+                           Text="0"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="#FFFDF9"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="Confirmați"
+                           FontSize="12"
+                           TextColor="#E5D8C4"
+                           HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2"
+                                     Spacing="4">
+
+                    <Label x:Name="PendingLabel"
+                           Text="0"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="#FFFDF9"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="În așteptare"
+                           FontSize="12"
+                           TextColor="#E5D8C4"
+                           HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+        </Border>
+
+        <Button Grid.Row="3"
+                x:Name="AddButton"
+                Text="+ Adaugă invitat"
+                BackgroundColor="#59583D"
+                TextColor="White"
+                FontSize="16"
+                CornerRadius="14"
+                HeightRequest="50"
+                IsEnabled="False"
+                Clicked="OnAddClicked"/>
+
+        <VerticalStackLayout Grid.Row="4"
+                             Spacing="5">
+
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               Color="#48191F"
+                               IsVisible="False"
+                               IsRunning="False"/>
+
+            <Label x:Name="MessageLabel"
+                   TextColor="#59583D"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center"
+                   IsVisible="False"/>
+
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="5"
+                        x:Name="GuestsCollection"
+                        SelectionMode="None">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"
+                                   ItemSpacing="14"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Guest">
+
+                    <Border BackgroundColor="#FFFDF9"
+                            Stroke="#E5D8C4"
+                            StrokeShape="RoundRectangle 18"
+                            Padding="18">
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <Label Text="{Binding FullName}"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="#48191F"/>
+
+                            <BoxView HeightRequest="1"
+                                     Color="#E5D8C4"/>
+
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto,Auto,Auto"
+                                  RowSpacing="9">
+
+                                <Label Text="Telefon"
+                                       TextColor="#8B7963"
+                                       FontSize="14"/>
+
+                                <Label Grid.Column="1"
+                                       Text="{Binding Phone, TargetNullValue='Nespecificat'}"
+                                       TextColor="#40352D"
+                                       HorizontalTextAlignment="End"
+                                       FontSize="14"/>
+
+                                <Label Grid.Row="1"
+                                       Text="Confirmare"
+                                       TextColor="#8B7963"
+                                       FontSize="14"/>
+
+                                <Label Grid.Row="1"
+                                       Grid.Column="1"
+                                       Text="{Binding ConfirmationStatus}"
+                                       TextColor="#59583D"
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="End"
+                                       FontSize="14">
+
+                                    <Label.Triggers>
+
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding ConfirmationStatus}"
+                                                     Value="Refuzat">
+                                            <Setter Property="TextColor"
+                                                    Value="#983F49"/>
+                                        </DataTrigger>
+
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding ConfirmationStatus}"
+                                                     Value="Neconfirmat">
+                                            <Setter Property="TextColor"
+                                                    Value="#95753F"/>
+                                        </DataTrigger>
+
+                                    </Label.Triggers>
+
+                                </Label>
+
+                                <Label Grid.Row="2"
+                                       Text="Meniu"
+                                       TextColor="#8B7963"
+                                       FontSize="14"/>
+
+                                <Label Grid.Row="2"
+                                       Grid.Column="1"
+                                       Text="{Binding MenuType}"
+                                       TextColor="#40352D"
+                                       HorizontalTextAlignment="End"
+                                       FontSize="14"/>
+
+                                <Label Grid.Row="3"
+                                       Text="Masă"
+                                       TextColor="#8B7963"
+                                       FontSize="14"/>
+
+                                <Label Grid.Row="3"
+                                       Grid.Column="1"
+                                       Text="{Binding TableDisplay}"
+                                       TextColor="#40352D"
+                                       HorizontalTextAlignment="End"
+                                       FontSize="14"/>
+
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="12"
+                                  Margin="0,6,0,0">
+
+                                <Button Text="Modifică"
+                                        BackgroundColor="#48191F"
+                                        TextColor="White"
+                                        CornerRadius="12"
+                                        FontSize="14"
+                                        Clicked="OnEditClicked"/>
+
+                                <Button Grid.Column="1"
+                                        Text="Șterge"
+                                        BackgroundColor="Transparent"
+                                        BorderColor="#983F49"
+                                        BorderWidth="1"
+                                        TextColor="#983F49"
+                                        CornerRadius="12"
+                                        FontSize="14"
+                                        Clicked="OnDeleteClicked"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="EverAfter.Mobile/EverAfter.Mobile.csproj" />
   <Project Path="EverAfter.Web.csproj" />
 </Solution>

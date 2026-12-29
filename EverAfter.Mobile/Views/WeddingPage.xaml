@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EverAfter.Mobile.Views.WeddingPage"
+             BackgroundColor="#FAF6EE"
+             Shell.NavBarIsVisible="False"
+             Title="Nunta mea">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="25,35,25,30"
+                             Spacing="16"
+                             MaximumWidthRequest="600">
+
+            <Label Text="Nunta mea"
+                   FontFamily="{OnPlatform Android=cursive, WinUI='Segoe Script'}"
+                   FontSize="48"
+                   TextColor="#48191F"
+                   HorizontalTextAlignment="Center"/>
+
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="12">
+
+                <BoxView Color="#B49A70"
+                         WidthRequest="65"
+                         HeightRequest="1"
+                         VerticalOptions="Center"/>
+
+                <Label Text="◆"
+                       FontSize="12"
+                       TextColor="#B49A70"/>
+
+                <BoxView Color="#B49A70"
+                         WidthRequest="65"
+                         HeightRequest="1"
+                         VerticalOptions="Center"/>
+
+            </HorizontalStackLayout>
+
+            <Label Text="Organizează fiecare detaliu al zilei voastre speciale."
+                   FontSize="14"
+                   FontAttributes="Italic"
+                   TextColor="#59583D"
+                   HorizontalTextAlignment="Center"/>
+
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               Color="#48191F"
+                               IsRunning="False"
+                               IsVisible="False"/>
+
+            <VerticalStackLayout x:Name="WeddingContent"
+                                 Spacing="15">
+
+                <Picker x:Name="WeddingPicker"
+                        Title="Selectează nunta"
+                        TitleColor="#756B60"
+                        TextColor="#48191F"
+                        BackgroundColor="#FFFDF9"
+                        ItemDisplayBinding="{Binding CoupleName}"
+                        SelectedIndexChanged="OnWeddingSelected"/>
+
+                <Button Text="+ Adaugă nuntă"
+                        BackgroundColor="#59583D"
+                        TextColor="#FFFDF9"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Clicked="OnAddClicked"/>
+
+                <Border BackgroundColor="#FFFDF9"
+                        Stroke="#E5D8C4"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="22">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label x:Name="FormTitleLabel"
+                               Text="Detaliile nunții"
+                               FontSize="23"
+                               TextColor="#48191F"
+                               HorizontalTextAlignment="Center"/>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#E5D8C4"
+                                 Margin="0,5,0,10"/>
+
+                        <Label Text="Numele miresei"
+                               FontSize="14"
+                               TextColor="#40352D"/>
+
+                        <Entry x:Name="BrideEntry"
+                               Placeholder="Introdu numele miresei"
+                               PlaceholderColor="#8A8177"
+                               TextColor="#40352D"
+                               BackgroundColor="#FAF6EE"
+                               MaxLength="100"
+                               FontSize="15"/>
+
+                        <Label Text="Numele mirelui"
+                               FontSize="14"
+                               TextColor="#40352D"/>
+
+                        <Entry x:Name="GroomEntry"
+                               Placeholder="Introdu numele mirelui"
+                               PlaceholderColor="#8A8177"
+                               TextColor="#40352D"
+                               BackgroundColor="#FAF6EE"
+                               MaxLength="100"
+                               FontSize="15"/>
+
+                        <Label Text="Data nunții"
+                               FontSize="14"
+                               TextColor="#40352D"/>
+
+                        <DatePicker x:Name="WeddingDatePicker"
+                                    Format="dd.MM.yyyy"
+                                    TextColor="#40352D"
+                                    BackgroundColor="#FAF6EE"
+                                    FontSize="15"/>
+
+                        <Label Text="Buget total (lei)"
+                               FontSize="14"
+                               TextColor="#40352D"/>
+
+                        <Entry x:Name="BudgetEntry"
+                               Placeholder="Introdu bugetul total"
+                               Keyboard="Numeric"
+                               PlaceholderColor="#8A8177"
+                               TextColor="#40352D"
+                               BackgroundColor="#FAF6EE"
+                               FontSize="15"/>
+
+                        <Label Text="Locație"
+                               FontSize="14"
+                               TextColor="#40352D"/>
+
+                        <Picker x:Name="LocationPicker"
+                                Title="Selectează locația"
+                                TitleColor="#8A8177"
+                                ItemDisplayBinding="{Binding DisplayName}"
+                                TextColor="#40352D"
+                                BackgroundColor="#FAF6EE"
+                                FontSize="15"/>
+
+                        <Button x:Name="SaveButton"
+                                Text="Salvează modificările"
+                                BackgroundColor="#48191F"
+                                TextColor="#FFFDF9"
+                                CornerRadius="10"
+                                HeightRequest="50"
+                                Margin="0,15,0,0"
+                                Clicked="OnSaveClicked"/>
+
+                        <Button x:Name="DeleteButton"
+                                Text="Șterge nunta"
+                                BackgroundColor="Transparent"
+                                BorderColor="#983F49"
+                                BorderWidth="1"
+                                TextColor="#983F49"
+                                CornerRadius="10"
+                                HeightRequest="48"
+                                IsVisible="False"
+                                Clicked="OnDeleteClicked"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

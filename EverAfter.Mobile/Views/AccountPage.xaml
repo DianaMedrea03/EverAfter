@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="EverAfter.Mobile.Views.AccountPage"
+    BackgroundColor="#FAF6EE"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="24,35,24,30"
+                             Spacing="22">
+
+            <Label Text="Contul meu"
+                   FontFamily="{OnPlatform Android=cursive, WinUI='Segoe Script'}"
+                   FontSize="42"
+                   TextColor="#48191F"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Povestea voastră începe aici"
+                   FontSize="15"
+                   FontAttributes="Italic"
+                   TextColor="#59583D"
+                   HorizontalTextAlignment="Center"/>
+
+            <Grid ColumnDefinitions="*,Auto,*"
+                  ColumnSpacing="12">
+
+                <BoxView HeightRequest="1"
+                         Color="#B49A70"
+                         VerticalOptions="Center"/>
+
+                <Label Grid.Column="1"
+                       Text="◆"
+                       TextColor="#B49A70"
+                       FontSize="14"/>
+
+                <BoxView Grid.Column="2"
+                         HeightRequest="1"
+                         Color="#B49A70"
+                         VerticalOptions="Center"/>
+
+            </Grid>
+
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               Color="#48191F"
+                               IsVisible="False"
+                               IsRunning="False"/>
+
+            <Label x:Name="MessageLabel"
+                   TextColor="#983F49"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center"
+                   IsVisible="False"/>
+
+            <VerticalStackLayout x:Name="ProfileSection"
+                                 Spacing="20"
+                                 IsVisible="False">
+
+                <Border BackgroundColor="#48191F"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 55"
+                        WidthRequest="110"
+                        HeightRequest="110"
+                        HorizontalOptions="Center">
+
+                    <Label x:Name="InitialsLabel"
+                           FontSize="36"
+                           FontFamily="OpenSansSemibold"
+                           TextColor="#FAF6EE"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center"/>
+
+                </Border>
+
+                <Label x:Name="FullNameLabel"
+                       FontSize="25"
+                       FontAttributes="Bold"
+                       TextColor="#48191F"
+                       HorizontalTextAlignment="Center"/>
+
+                <Border BackgroundColor="#FFFDF9"
+                        Stroke="#E5D8C4"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="22">
+
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label Text="Informații personale"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#48191F"/>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#E5D8C4"/>
+
+                        <Label Text="PRENUME"
+                               FontSize="11"
+                               CharacterSpacing="1.5"
+                               TextColor="#8B7963"/>
+
+                        <Label x:Name="FirstNameLabel"
+                               FontSize="17"
+                               TextColor="#40352D"/>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#E5D8C4"/>
+
+                        <Label Text="NUME"
+                               FontSize="11"
+                               CharacterSpacing="1.5"
+                               TextColor="#8B7963"/>
+
+                        <Label x:Name="LastNameLabel"
+                               FontSize="17"
+                               TextColor="#40352D"/>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#E5D8C4"/>
+
+                        <Label Text="ADRESĂ DE E-MAIL"
+                               FontSize="11"
+                               CharacterSpacing="1.5"
+                               TextColor="#8B7963"/>
+
+                        <Label x:Name="EmailLabel"
+                               FontSize="16"
+                               TextColor="#40352D"/>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#E5D8C4"/>
+
+                        <Label Text="ROL"
+                               FontSize="11"
+                               CharacterSpacing="1.5"
+                               TextColor="#8B7963"/>
+
+                        <Label x:Name="RoleLabel"
+                               FontSize="17"
+                               FontAttributes="Bold"
+                               TextColor="#59583D"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+            <Button x:Name="LogoutButton"
+                    Text="Deconectare"
+                    BackgroundColor="#48191F"
+                    TextColor="White"
+                    FontSize="16"
+                    CornerRadius="14"
+                    HeightRequest="52"
+                    Clicked="OnLogoutClicked"/>
+
+            <Label Text="EverAfter"
+                   FontFamily="{OnPlatform Android=cursive, WinUI='Segoe Script'}"
+                   FontSize="28"
+                   TextColor="#B49A70"
+                   HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

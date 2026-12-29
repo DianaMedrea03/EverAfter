@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EverAfter.Mobile.Views.LoginPage"
+             BackgroundColor="#FAF6EE"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="28,55,28,35"
+                             Spacing="15"
+                             MaximumWidthRequest="500"
+                             HorizontalOptions="Fill">
+
+            <Label Text="WEDDING PLANNER"
+                   FontSize="13"
+                   CharacterSpacing="4"
+                   TextColor="#806743"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Ever After"
+                   FontFamily="{OnPlatform Android=cursive, WinUI='Segoe Script'}"
+                   FontSize="62"
+                   TextColor="#48191F"
+                   HorizontalTextAlignment="Center"/>
+
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="12">
+
+                <BoxView Color="#B49A70"
+                         WidthRequest="65"
+                         HeightRequest="1"
+                         VerticalOptions="Center"/>
+
+                <Label Text="◆"
+                       FontSize="12"
+                       TextColor="#B49A70"/>
+
+                <BoxView Color="#B49A70"
+                         WidthRequest="65"
+                         HeightRequest="1"
+                         VerticalOptions="Center"/>
+
+            </HorizontalStackLayout>
+
+            <Label Text="Fiecare poveste de iubire merită o nuntă de neuitat."
+                   FontSize="15"
+                   FontAttributes="Italic"
+                   TextColor="#59583D"
+                   HorizontalTextAlignment="Center"
+                   Margin="10,5,10,20"/>
+
+            <Border BackgroundColor="#FFFDF9"
+                    Stroke="#E5D8C4"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="24">
+
+                <Border.Shadow>
+                    <Shadow Brush="#48191F"
+                            Offset="0,5"
+                            Radius="15"
+                            Opacity="0.10"/>
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Bine ai revenit!"
+                           FontSize="27"
+                           TextColor="#48191F"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="Autentifică-te pentru a-ți organiza nunta."
+                           FontSize="13"
+                           TextColor="#756B60"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,0,0,10"/>
+
+                    <Label Text="Adresă de email"
+                           FontSize="14"
+                           TextColor="#40352D"/>
+
+                    <Border Stroke="#D9CDBD"
+                            BackgroundColor="#FAF6EE"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="12,3">
+
+                        <Entry x:Name="EmailEntry"
+                               Placeholder="Introdu adresa de email"
+                               PlaceholderColor="#8A8177"
+                               TextColor="#40352D"
+                               BackgroundColor="Transparent"
+                               Keyboard="Email"
+                               ReturnType="Next"
+                               FontSize="14"/>
+
+                    </Border>
+
+                    <Label Text="Parolă"
+                           FontSize="14"
+                           TextColor="#40352D"/>
+
+                    <Border Stroke="#D9CDBD"
+                            BackgroundColor="#FAF6EE"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="12,3">
+
+                        <Entry x:Name="PasswordEntry"
+                               Placeholder="Introdu parola"
+                               PlaceholderColor="#8A8177"
+                               TextColor="#40352D"
+                               BackgroundColor="Transparent"
+                               IsPassword="True"
+                               ReturnType="Done"
+                               FontSize="14"
+                               Completed="OnLoginClicked"/>
+
+                    </Border>
+
+                    <Label x:Name="ErrorLabel"
+                           TextColor="#A13E4A"
+                           FontSize="13"
+                           HorizontalTextAlignment="Center"
+                           IsVisible="False"/>
+
+                    <ActivityIndicator x:Name="LoadingIndicator"
+                                       Color="#48191F"
+                                       IsRunning="False"
+                                       IsVisible="False"/>
+
+                    <Button x:Name="LoginButton"
+                            Text="Autentifică-te"
+                            BackgroundColor="#48191F"
+                            TextColor="#FFFDF9"
+                            CornerRadius="10"
+                            HeightRequest="52"
+                            FontSize="16"
+                            Margin="0,10,0,0"
+                            Clicked="OnLoginClicked"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Label Text="Ever After &#x2022; Wedding Planner"
+                   FontSize="12"
+                   TextColor="#806743"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,20,0,0"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
