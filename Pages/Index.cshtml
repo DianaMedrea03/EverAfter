@@ -1,10 +1,246 @@
 ﻿@page
 @model IndexModel
+@using System.Globalization
+
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Acasă";
+    var culture = CultureInfo.GetCultureInfo("ro-RO");
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="home-header text-center">
+
+    <p class="home-subtitle">WEDDING PLANNER</p>
+
+    <h1 class="home-title">Ever After</h1>
+
+    <div class="home-divider"></div>
+
+    <p class="home-quote">
+        Fiecare poveste de iubire merită o nuntă de neuitat.
+    </p>
+
 </div>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    @if (User.IsInRole("Organizator"))
+    {
+        <div class="text-center mb-5">
+
+            <h2>Bine ai revenit, @Model.FirstName!</h2>
+
+            <p class="text-muted">
+                O privire de ansamblu asupra evenimentelor pe care le organizezi.
+            </p>
+
+        </div>
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-6 col-lg-3">
+                <a asp-page="/WeddingPages/Index"
+                   class="dashboard-link">
+
+                    <div class="card dashboard-card h-100">
+                        <div class="card-body text-center">
+
+                            <h3>Nunți</h3>
+
+                            <div class="dashboard-number">
+                                @Model.TotalWeddings
+                            </div>
+
+                            <p>Nunți înregistrate</p>
+
+                            <span class="dashboard-action">
+                                Vezi nunțile →
+                            </span>
+
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <a asp-page="/LocationPages/Index"
+                   class="dashboard-link">
+
+                    <div class="card dashboard-card h-100">
+                        <div class="card-body text-center">
+
+                            <h3>Locații</h3>
+
+                            <div class="dashboard-number">
+                                @Model.TotalLocations
+                            </div>
+
+                            <p>Locații înregistrate</p>
+
+                            <span class="dashboard-action">
+                                Vezi locațiile →
+                            </span>
+
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <a asp-page="/SupplierPages/Index"
+                   class="dashboard-link">
+
+                    <div class="card dashboard-card h-100">
+                        <div class="card-body text-center">
+
+                            <h3>Furnizori</h3>
+
+                            <div class="dashboard-number">
+                                @Model.TotalSuppliers
+                            </div>
+
+                            <p>Furnizori înregistrați</p>
+
+                            <span class="dashboard-action">
+                                Vezi furnizorii →
+                            </span>
+
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <a asp-page="/ContractPages/Index"
+                   class="dashboard-link">
+
+                    <div class="card dashboard-card h-100">
+                        <div class="card-body text-center">
+
+                            <h3>Contracte</h3>
+
+                            <div class="dashboard-number">
+                                @Model.TotalContracts
+                            </div>
+
+                            <p>Contracte înregistrate</p>
+
+                            <span class="dashboard-action">
+                                Vezi contractele →
+                            </span>
+
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+        </div>
+    }
+    else if (User.IsInRole("Miri"))
+    {
+        <div class="text-center mb-4">
+            <h2>Bine ai revenit, @Model.FirstName!</h2>
+        </div>
+
+        @if (Model.MyWedding != null)
+        {
+            <div class="row justify-content-center">
+
+                <div class="col-lg-8">
+
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center p-5">
+
+                            <p class="home-subtitle">NUNTA VOASTRĂ</p>
+
+                            <h2 class="wedding-names">
+                                @Model.MyWedding.BrideName
+                                &amp;
+                                @Model.MyWedding.GroomName
+                            </h2>
+
+                            <div class="home-divider"></div>
+
+                            <h3>
+                                @Model.MyWedding.WeddingDate.ToString(
+                                    "dd MMMM yyyy", culture)
+                            </h3>
+
+                            <p class="text-muted">
+                                @Model.MyWedding.Location?.Name
+                            </p>
+
+                            @if (Model.DaysRemaining > 0)
+                            {
+                                <div class="dashboard-number">
+                                    @Model.DaysRemaining
+                                </div>
+
+                                <p>
+                                    @(Model.DaysRemaining == 1
+                                        ? "zi rămasă până la marele eveniment"
+                                        : "zile rămase până la marele eveniment")
+                                </p>
+                            }
+                            else if (Model.DaysRemaining == 0)
+                            {
+                                <h3>Astăzi este ziua cea mare!</h3>
+                            }
+                            else
+                            {
+                                <h3>Casă de piatră!</h3>
+                            }
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info text-center">
+                Momentan nu ai o nuntă asociată contului tău.
+                Contactează organizatorul pentru mai multe informații.
+            </div>
+        }
+    }
+}
+else
+{
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8 text-center">
+
+            <h2>Începutul unei povești de neuitat</h2>
+
+            <p class="home-description">
+                De la alegerea locației perfecte până la organizarea
+                invitaților și gestionarea bugetului, Ever After
+                aduce toate detaliile nunții tale într-un singur loc.
+            </p>
+
+            <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn btn-primary">
+                    Creează un cont
+                </a>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn btn-secondary">
+                    Autentifică-te
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+}
